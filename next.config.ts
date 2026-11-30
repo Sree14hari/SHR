@@ -9,18 +9,7 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api.dicebear.com",
-        pathname: "/10.x/initial-face/svg",
-      },
-      {
-        protocol: "https",
-        hostname: "saintdex.vercel.app",
-        pathname: "/hero.jpeg",
-      },
-    ],
+    formats: ["image/avif", "image/webp"],
   },
   async redirects() {
     return [

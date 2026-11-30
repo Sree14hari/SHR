@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Barlow, Inter, JetBrains_Mono, Pirata_One } from "next/font/google";
-import Script from "next/script";
 import "../styles/globals.css";
 import { BottomDock } from "@/components/BottomDock";
 import {
@@ -35,22 +34,81 @@ const barlow = Barlow({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sree14hari.me"),
-  title: "Sreehari R",
+  title: "Sreehari R (SHR) — AI Researcher & Software Developer",
   description:
-    "The personal website of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability and Explainable AI.",
+    "Personal portfolio of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability, Explainable AI (XAI), medical AI imaging, R3ACTR, PaperLab, KTU Hub, and Coral TeX.",
+  keywords: [
+    "Sreehari R",
+    "SHR",
+    "sree14hari",
+    "AI Researcher",
+    "Software Developer",
+    "Explainable AI",
+    "XAI",
+    "Mechanistic Interpretability",
+    "R3ACTR",
+    "PaperLab",
+    "KTU Hub",
+    "Coral TeX",
+    "ADA-XAI",
+    "CRDA-XAI",
+  ],
+  authors: [{ name: "Sreehari R", url: "https://www.sree14hari.me" }],
+  creator: "Sreehari R",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Sreehari R",
+    title: "Sreehari R (SHR) — AI Researcher & Software Developer",
     description:
-      "The personal website of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability and Explainable AI.",
+      "Personal portfolio of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability, Explainable AI (XAI), and medical AI imaging.",
+    url: "https://www.sree14hari.me",
     siteName: "Sreehari R",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary",
-    title: "Sreehari R",
+    card: "summary_large_image",
+    title: "Sreehari R (SHR) — AI Researcher & Software Developer",
     description:
-      "The personal website of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability and Explainable AI.",
+      "Personal portfolio of Sreehari R (SHR) — AI researcher and software developer focused on Mechanistic Interpretability, Explainable AI (XAI), and medical AI imaging.",
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sreehari R",
+  alternateName: "SHR",
+  url: "https://www.sree14hari.me",
+  email: "mailto:sreehari14shr@gmail.com",
+  jobTitle: "AI Researcher & Software Developer",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Sree Buddha College of Engineering",
+  },
+  sameAs: [
+    "https://github.com/Sree14hari",
+    "https://linkedin.com/in/sree14hari",
+    "https://r3actr.com",
+  ],
+  knowsAbout: [
+    "Mechanistic Interpretability",
+    "Explainable AI",
+    "Uncertainty Quantification",
+    "Medical AI Imaging",
+    "Deep Learning",
+  ],
 };
 
 export default function RootLayout({
@@ -67,6 +125,11 @@ export default function RootLayout({
       <head>
         {/* Blocking on purpose: restore recording mode before first paint. */}
         <script>{restoreRecordingModeScript}</script>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          type="application/ld+json"
+        />
       </head>
       <body className="min-h-full bg-grayscale-1 text-grayscale-12">
         <ThemeProvider>
@@ -74,10 +137,6 @@ export default function RootLayout({
           <div className="root">{children}</div>
           <BottomDock />
         </ThemeProvider>
-        <Script
-          src="https://seerstack.com/s.js"
-          data-key="pk_28b403a1edd72fcf10a272bc7eed491c"
-        />
       </body>
     </html>
   );

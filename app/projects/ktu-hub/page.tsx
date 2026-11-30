@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   title: "KTU Hub | Sreehari R",
   description:
     "A previous year question paper (PYQ) getter for KTU students, scaled to 1.3k average weekly visitors.",
+  alternates: {
+    canonical: "/projects/ktu-hub",
+  },
+  openGraph: {
+    title: "KTU Hub | Sreehari R",
+    description:
+      "A previous year question paper (PYQ) getter for KTU students, scaled to 1.3k average weekly visitors.",
+    url: "https://www.sree14hari.me/projects/ktu-hub",
+    images: [{ url: "/images/ktuhub.png", width: 1918, height: 987 }],
+    type: "article",
+  },
 };
 
 const testimonials = [

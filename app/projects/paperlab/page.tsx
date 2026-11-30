@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   title: "PaperLab | Sreehari R",
   description:
     "An intelligent platform built for scholarly discovery, structured paper comprehension, and experimental tracking for machine learning researchers.",
+  alternates: {
+    canonical: "/projects/paperlab",
+  },
+  openGraph: {
+    title: "PaperLab | Sreehari R",
+    description:
+      "An intelligent platform built for scholarly discovery, structured paper comprehension, and experimental tracking for machine learning researchers.",
+    url: "https://www.sree14hari.me/projects/paperlab",
+    images: [{ url: "/images/pplab.png", width: 1892, height: 982 }],
+    type: "article",
+  },
 };
 
 export default function PaperLabPage() {
