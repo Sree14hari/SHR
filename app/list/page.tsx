@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { ListGrid } from "@/components/ListCard";
+import { listItems } from "@/components/list-catalog";
+import { Wordmark } from "@/components/Wordmark";
+
+export const metadata: Metadata = {
+  title: "List | Sreehari R",
+  description: "Products and tools recommended by Sreehari R.",
+};
+
+export default function ListPage() {
+  return (
+    <main className="mx-auto max-w-4xl">
+      <div className="p-8">
+        <header className="px-3">
+          <h1>
+            <Wordmark possessive />
+          </h1>
+          <p className="font-medium font-sans text-sm text-grayscale-11">
+            List
+          </p>
+          <p className="mt-8 max-w-md text-pretty text-grayscale-11 text-sm leading-5">
+            Products and tools I use constantly and trust enough to pass on.
+          </p>
+        </header>
+
+        <div className="mt-12">
+          <ListGrid items={listItems} />
+        </div>
+      </div>
+    </main>
+  );
+}
